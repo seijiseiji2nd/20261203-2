@@ -1,0 +1,63 @@
+/* ローディング画面のスタイル */
+#loading {
+  /* 全画面を覆う */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  /* 中央配置 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: #0bd;
+
+  /* フェードアウトのアニメーション用 */
+  transition: 1s ease;
+  z-index: 9999;
+}
+
+.spinner {
+  width: 150px;
+  height: 150px;
+  animation: spin 2s linear infinite;
+}
+
+.spinner img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
+/* 猫の画像を回転させる */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ローディング完了時 */
+.loaded {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* 基本スタイル */
+body {
+  padding: 1rem;
+}
+
+p {
+  max-width: 600px;
+}
+
+img {
+  width: 100%;
+  max-width: 600px;
+}
